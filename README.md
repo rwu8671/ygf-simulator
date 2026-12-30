@@ -1,12 +1,17 @@
 # YGF Simulator
 
-Fill a bowl from a 57-item malatang bar and hit the exact weight.
+Fill three malatang bowls blind, hit the exact weight, and beat the clock.
 
 **Unofficial fan game.** Made by Rich Wu. Not made by, affiliated with or endorsed by YGF Malatang (Yang Guo Fu) or any other restaurant. Their name belongs to them.
 
 - Plain HTML, CSS and JavaScript with three.js. Every ingredient is modelled in code (`food.js`). No build step.
-- Scores live in Supabase (Postgres). The browser sends the moves, and the database replays the game and works out the score (`setup.sql`).
-- Players are anonymous: a random ID and a generated nickname, which they can delete from the Scores screen.
+- Food is solid: `phys.js` cuts a collision shape from each model and [Rapier](https://rapier.rs) (`rapier.js`, Apache 2.0) works out how the pieces land.
+- Scoring, in `rules.js`: closeness (up to 1,000) x time left (up to x2) x 1.5 if only the bonus trays are used, with at least 3 kinds.
+- Usernames and scores live in Supabase (Postgres). The browser sends the pieces taken, and the database replays each bowl and works out the score (`setup.sql`, then `upgrade.sql`).
 - `net.js` holds the public (publishable) key. Never put a secret key in this folder.
 
-Player numbers for the owner: in Supabase, open the SQL Editor and run `select * from malatang.report;`
+For the owner, in the Supabase SQL Editor:
+
+- Player numbers: `select * from malatang.daily_report;`
+- Hide someone from the leaderboard: `update malatang.players set hidden = true where username = 'name';`
+- Block a word in usernames: `insert into malatang.blocked values ('word');`
