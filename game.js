@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),{L,G}=FOOD,{BROTH,BONUS,LIMIT}=RULES,K=Obj
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>Number(n||0).toLocaleString('en-US'),HOME=location.origin+location.pathname;
 const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:860px),(orientation:landscape) and (max-height:520px)');
 let mem={snd:true,name:'',best:0};try{mem=Object.assign(mem,JSON.parse(localStorage.ygf||'{}'))}catch(e){}const keep=()=>{try{localStorage.ygf=JSON.stringify(mem)}catch(e){}};
-let S=null,ac,kit=null,kb=false;try{kit=new Kitchen($('scene'))}catch(e){$('nogl').hidden=false}
+let S=null,ac,kit=null,kb=false;kit=new Kitchen($('scene'));
 const beep=(f,d=.07,t=0,ty='sine',v=.08)=>{if(!mem.snd)return;try{ac=ac||new (window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}};
 const tot=()=>S.items.reduce((a,p)=>a+p.w,0),say=t=>{$('say').textContent='';setTimeout(()=>$('say').textContent=t,60)};
 if(kit)kit.onHit=(k,v)=>beep(95+900/(L[k][3]+L[k][4])+Math.random()*30,.1,0,'triangle',Math.min(.2,v*.014));
@@ -23,8 +23,7 @@ function ui(){if(!S)return;const p=S.phase,pick=p==='pick',b=BONUS[S.o.bonus],ok
  $('bonus').className=!ok?'lost':n>2?'won':'';$('bonus').innerHTML=`<b>×1.5</b> ${ok?`Only ${b[0]}<small>${Math.min(3,n)} of 3 kinds</small>`:`<s>Only ${b[0]}</s><small>Bonus gone</small>`}`;
  $('back').textContent=`Put back (${S.backs})`;$('back').disabled=!pick||!S.backs||!S.items.length;$('weigh').disabled=!pick||!S.items.length;
  const c={};S.items.forEach(x=>c[x.k]=(c[x.k]||0)+1);for(const k of K){const e=$('p-'+k),q=e.querySelector('b');q.hidden=!c[k];q.textContent=c[k]||'';e.querySelector('i').hidden=!b[1].includes(k)}
- $('read').textContent=kit?'':p==='done'?`On the scale: ${lb(tot())} lb`:`${S.items.length} pieces in the bowl`;
- $('app').dataset.phase=p;$('groups').inert=!pick;$('bar').hidden=p==='done'||p==='over';$('bill').hidden=!$('bar').hidden;$('scene').setAttribute('aria-label',`Your bowl on the scale with ${S.items.length} pieces. Drag to turn it.`);
+ $('app').dataset.phase=p;$('groups').inert=!pick;$('bar').hidden=p==='done'||p==='over';$('bill').hidden=!$('bar').hidden;$('scene').setAttribute('aria-label',`Your bowl on the scale with ${S.items.length} ${S.items.length===1?'piece':'pieces'}. Drag to turn it.`);
  if(!S.weighing)kit&&kit.show(p==='done'||p==='over'?lb(tot()):'-.--')}
 function clock(){const l=LIMIT[S.r]*1000,ms=S.phase==='pick'?Math.min(l,performance.now()-S.t0):S.phase==='ready'?0:S.ms,left=l-ms,s=Math.ceil(left/1000);
  $('secs').textContent=s;$('mult').textContent='×'+(1+RULES.left(S.r,ms)/100).toFixed(2);$('app').dataset.live=1;$('fill').style.transform=`scaleX(${left/l})`;$('clock').classList.toggle('hot',s<=10&&S.phase==='pick');
@@ -37,7 +36,7 @@ async function play(){if(wait)return;wait=true;$('note').textContent='';const na
  $('playB').disabled=true;$('playB').textContent='Setting the table…';let g=null,off=false;
  try{const j=await NET.join(name);if(j.error){bad({taken:'Someone already has that name. Try another.',name:'Pick a different name.',busy:'It’s very busy right now. Try again in a minute.'}[j.error]||'Pick a different name.');return}mem.name=j.name;keep();g=await NET.run();if(g.error){bad('That’s a lot of games. Take a short break.');return}}
  catch(e){off=true}finally{$('playB').disabled=false;$('playB').textContent='Play'}
- if(kit)try{await physics}catch(e){kit=null;$('nogl').hidden=false}
+ await physics;
  wait=false;if(off){mem.name=name;keep()}close('menu');S={run:off?null:g.run,r:0,total:0,diffs:[],pts:[],used:[]};bowl(off?local():g.seed)}
 const local=()=>{let s;do s=1+Math.floor(Math.random()*2e9);while(S&&S.used.includes(RULES.order(s).bonus));return s};
 function bowl(seed){cancelAnimationFrame(S.raf);Object.assign(S,{seed,o:RULES.order(seed),s:RULES.stream(seed),items:[],moves:[],backs:3,phase:'ready',ms:0,tick:0,weighing:false,res:null,sent:null});S.used.push(S.o.bonus);

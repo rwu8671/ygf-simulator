@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>YGF Simulator</title>
-<meta name="claude:search" content="YGF Simulator, a timed 3D malatang game. The player types a username, fills three bowls blind from 57 modelled ingredients, and tries to hit an exact weight before the clock runs out. Has time and ingredient bonuses and a permanent public leaderboard. An independent fan project, not affiliated with YGF Malatang.">
+<meta name="claude:search" content="YGF Simulator, a timed 3D malatang game. The player types a username, fills three bowls blind from 56 modelled ingredients, and tries to hit an exact weight before the clock runs out. Has time and ingredient bonuses and a permanent public leaderboard. An independent fan project, not affiliated with YGF Malatang.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Fill a malatang bowl blind, beat the clock and hit the exact weight. Unofficial fan game, not affiliated with YGF Malatang.">
 <meta property="og:type" content="website"><meta property="og:title" content="YGF Simulator"><meta property="og:description" content="Fill a malatang bowl blind, beat the clock and hit the exact weight. Unofficial fan game, not affiliated with YGF Malatang.">
@@ -21,17 +21,16 @@ button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}.sr{p
 @media(min-width:860px),(orientation:landscape) and (max-height:520px){#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}header{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{display:flex;align-items:center;gap:8px;padding:6px 16px;background:var(--deep)}header h1{white-space:nowrap;font-size:clamp(15px,4.4vw,24px);margin-right:auto}header button{background:var(--red);padding:0 12px;white-space:nowrap}
-#stage{display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:radial-gradient(circle at 50% 50%,light-dark(#d24a31,#9c2b1d),var(--red) 72%)}
-#view{position:relative;overflow:hidden}#scene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#order{position:absolute;inset:16px 16px auto;display:flex;justify-content:space-between;gap:12px;pointer-events:none;text-shadow:0 1px 3px #0009}
-#order .big{font-size:clamp(34px,5vw,52px);color:var(--egg)}#order p{margin:0}#order>div:last-child{text-align:right;flex:none}#order b{font-variant-numeric:tabular-nums}
-#bonus{margin-top:6px!important;display:inline-block;background:#fff3dc;color:var(--ink);text-shadow:none;border-radius:10px;padding:5px 10px;font-weight:700;line-height:1.25}#bonus b{color:var(--hot)}#bonus small{display:block;font-size:13px;font-weight:500}#bonus.won{background:var(--egg)}#bonus.lost{background:#0000004d;color:#fff3dc}#bonus.lost b{color:inherit}
-#tbar{position:absolute;inset:0 0 auto;height:8px;background:#0004}#tbar i{display:block;height:100%;background:var(--egg);transform-origin:left}
-#clock .big{color:#fff3dc!important;font-variant-numeric:tabular-nums}#clock .big small{font-size:.5em}#clock.hot .big{color:var(--egg)!important;animation:hot .5s infinite alternate}@keyframes hot{to{transform:scale(1.12)}}#mult{font-weight:800;font-size:20px}
-#cd{position:absolute;inset:36% 0 auto;text-align:center;font:800 min(26vw,130px)/1 Grandstander,sans-serif;color:var(--egg);text-shadow:0 4px 0 #7f150e,0 0 30px #0008;pointer-events:none;animation:cd .9s}@keyframes cd{from{transform:scale(1.5);opacity:0}30%{transform:none;opacity:1}}
+#stage{display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:radial-gradient(120% 90% at 18% 0%,#ffe489 0%,#ffc53a 26%,#f59a16 58%,#c9630a 100%)}
+#view{position:relative;overflow:hidden}#scene{filter:saturate(1.08) contrast(1.04);position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#order{position:absolute;inset:16px 16px auto;display:flex;justify-content:space-between;gap:12px;pointer-events:none;color:#3d1402;text-shadow:0 1px 0 #ffe9b066}
+#order .big{font-size:clamp(34px,5vw,52px);color:#9c1508}#order p{margin:0}#order>div:last-child{text-align:right;flex:none}#order b{font-variant-numeric:tabular-nums}
+#bonus{margin-top:6px!important;display:inline-block;background:#fff3dc;color:var(--ink);text-shadow:none;border-radius:10px;padding:5px 10px;font-weight:700;line-height:1.25}#bonus b{color:var(--hot)}#bonus small{display:block;font-size:13px;font-weight:500}#bonus.won{background:#a3150a;color:#fff}#bonus.won b{color:#ffd23f}#bonus.lost{background:#0000004d;color:#fff3dc}#bonus.lost b{color:inherit}
+#tbar{position:absolute;inset:0 0 auto;height:8px;background:#0004}#tbar i{display:block;height:100%;background:#c4200c;transform-origin:left}
+#clock .big{color:#3d1402!important;font-variant-numeric:tabular-nums}#clock .big small{font-size:.5em}#clock.hot .big{color:#c4120a!important;animation:hot .5s infinite alternate}@keyframes hot{to{transform:scale(1.12)}}#mult{font-weight:800;font-size:20px}
+#cd{position:absolute;inset:36% 0 auto;text-align:center;font:800 min(26vw,130px)/1 Grandstander,sans-serif;color:#fff;text-shadow:0 4px 0 #b3300c,0 0 30px #0008;pointer-events:none;animation:cd .9s}@keyframes cd{from{transform:scale(1.5);opacity:0}30%{transform:none;opacity:1}}
 #app:not([data-live]) :is(#order,#tbar,#menuB,#bt0){visibility:hidden}#app:not([data-live]) #bt0{display:none}#bt0{background:var(--egg)!important;color:var(--ink)}#bt0[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}#app[data-phase=ready] #groups{opacity:.55}#groups{transition:opacity .2s}
 #acts{padding:6px 12px 10px;display:flex;gap:8px;justify-content:center}#acts button{background:var(--deep);padding:0 14px}#acts #weigh{background:var(--egg);color:var(--ink);padding:0 24px;font-weight:800}
-#nogl,#read{position:absolute;inset:44% 16px auto;text-align:center;margin:0}#read{top:66%;font-size:22px;font-weight:800}
 #bar{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bar);color:#f7f1e6}
 #tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}#tabs button{flex:none;background:#ffffff1c;padding:0 13px;font-size:15px}
 #groups{overflow-y:auto;padding:0 12px 14px;overscroll-behavior:contain;position:relative}#groups h2{font-size:23px;margin:14px 2px 8px}
@@ -52,7 +51,7 @@ summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-wei
 </style></head><body><noscript><p style="padding:20px">This game needs JavaScript turned on.</p></noscript><div id="app">
 <header><h1><span class="sr">YGF Simulator</span><span class="logo" aria-hidden="true"><span class="w"><i style="font-size:1.04em;transform:translateY(0em) rotate(-2deg)">Y</i><i style="font-size:1em;transform:translateY(0.01em) rotate(1deg)">G</i><i style="font-size:1.03em;transform:translateY(0em) rotate(-1deg)">F</i></span> <span class="w"><i style="font-size:1.2em;transform:translateY(0.05em) rotate(-2deg)">S</i><i style="font-size:1.06em;transform:translateY(0em) rotate(0deg)">i</i><i style="font-size:1em;transform:translateY(0em) rotate(1deg)">M</i><i style="font-size:1.03em;transform:translateY(0.02em) rotate(-1deg)">U</i><i style="font-size:1.05em;transform:translateY(0em) rotate(0deg)">L</i><i style="font-size:0.99em;transform:translateY(0em) rotate(1deg)">A</i><i style="font-size:1.04em;transform:translateY(0em) rotate(-1deg)">T</i><i style="font-size:0.97em;transform:translateY(0.01em) rotate(0deg)">O</i><i style="font-size:1.04em;transform:translateY(0.01em) rotate(2deg)">R</i></span></span></h1><button id="snd" aria-pressed="true">Sound on</button><button id="menuB">Quit</button></header>
 <main id="stage"><div id="view"><canvas id="scene" role="img" aria-label="A bowl on a kitchen scale"></canvas>
-<p id="nogl" hidden>This browser has 3D turned off, so the bowl can’t be drawn. The game still works by weight.</p><p id="read"></p>
+
 <div id="tbar" aria-hidden="true"><i id="fill"></i></div>
 <div id="order"><div><p id="rnd"></p><p class="big" id="tgt"></p><p id="bonus"></p></div><div id="clock"><p class="big"><span id="secs">45</span><small>s</small></p><p id="mult"></p><p>Score <b id="score">0</b></p></div></div><div id="cd" hidden></div></div>
 <div id="acts"><button id="back">Put back</button><button id="weigh">Weigh it</button></div></main>
@@ -74,5 +73,5 @@ dialog h2{font-size:clamp(30px,9vw,46px);outline:0!important}dialog h3{font-size
 <h3>Leaderboard</h3><ol id="menurows" class="rows"></ol><button id="allM" class="alt" style="width:100%">See everyone</button></dialog>
 <dialog id="stats" aria-labelledby="sh"><button class="alt x" id="statsX">Close</button><h2 id="sh">Leaderboard<b class="dot">.</b></h2><p id="count"></p><ol id="rows" class="rows"></ol>
 <div id="mineB" hidden><h3>Your games</h3><ol id="mine" class="rows two"></ol><button id="forget" class="alt">Delete my scores</button></div></dialog>
-<script src="three.min.js"></script><script src="food.js"></script><script src="rules.js"></script><script src="phys.js"></script><script src="scene.js"></script><script src="net.js"></script><script src="game.js"></script>
+<script src="three.min.js"></script><script src="look.js"></script><script src="food.js"></script><script src="rules.js"></script><script src="phys.js"></script><script src="soft.js"></script><script src="scene.js"></script><script src="net.js"></script><script src="game.js"></script>
 </body></html>
