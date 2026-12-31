@@ -94,6 +94,7 @@ let q=0;$('menuB').onclick=()=>{const live=S&&S.phase!=='over',b=$('menuB');if(l
 let sure=0;$('forget').onclick=async()=>{const b=$('forget');if(!sure){sure=1;b.textContent='Tap again to delete';setTimeout(()=>{sure=0;b.textContent='Delete my scores'},4000);return}try{await NET.forget();location.reload()}catch(e){b.textContent='The leaderboard isn’t answering'}};
 const sl=()=>{$('snd').textContent=mem.snd?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',mem.snd)};$('snd').onclick=()=>{mem.snd=!mem.snd;keep();sl()};sl();
 function demo(){if(!kit)return;physics.then(()=>{if(S)return;const hush=kit.onHit;kit.onHit=null;['wide','beef','fudai','bok','lotus','shrimp','corn','fishball','woodear','enoki','blood','crab','quail','xiangling','broccoli'].forEach((k,i)=>setTimeout(()=>{if(!S)kit.add(k)},i*110));setTimeout(()=>kit.onHit=hush,3500);kit.show('-.--')},()=>{})}
-info();$('weigh').disabled=$('back').disabled=true;demo();menu();
+info();$('weigh').disabled=$('back').disabled=true;// cover first; the username screen opens when it lifts
+$('app').inert=true;top();$('coverB').focus({preventScroll:true});$('coverB').onclick=()=>{const c=$('cover');$('coverB').onclick=null;beep(520,.08);beep(780,.14,.09);$('app').inert=false;c.classList.add('out');setTimeout(()=>c.hidden=true,quiet?0:380);demo();menu()};
 window.game={add,get S(){return S},kit};
 }
